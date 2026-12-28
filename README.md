@@ -15,7 +15,8 @@ formula take the name in lower case.
 1. Create the repository. Its first CI runs pass, and they draft no release.
 
    ```sh
-   gh repo create akira-toriyama/foo --public --template akira-toriyama/swift-template --clone
+   gh repo create akira-toriyama/foo --public --template akira-toriyama/swift-template --clone \
+     --description "Draws a ring around the active window"
    cd foo
    ```
 

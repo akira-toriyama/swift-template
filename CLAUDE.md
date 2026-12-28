@@ -12,7 +12,8 @@ Swift のファイルを変えたら、`swift format --in-place --recursive Sour
 外で実行する。中では保存に失敗する。CI の `swift-format` が、`Sources` と `Tests` を `--strict` で検査する。
 
 `template/init.sh` は、動かした場所の checkout を書き換える。手元で試すときは、一時フォルダに `git clone` した写しで
-動かす。`template.yml` の `copy` が、同じことを pull request ごとに確かめる。
+動かす。`template.yml` の `copy` が、同じことを pull request ごとに確かめる。Bash のサンドボックスの外で実行する。
+中では `gh` がテンプレートの検査を読めず、何も変えずに止まる。
 
 ## 守ること
 
