@@ -8,6 +8,9 @@ myapp は macOS のアプリ。何をするかと使い方は [README.md](README
 commit の前に、`swift build`・`swift test`・`CODESIGN_ID=- ./package.sh` を手元で通す。どの toolchain で動くかは、hub の
 [docs/swift-toolchain.md](https://github.com/akira-toriyama/.github/blob/main/docs/swift-toolchain.md) にある。
 
+Swift のファイルを変えたら、`swift format --in-place --recursive Sources Tests Package.swift` を Bash のサンドボックスの
+外で実行する。中では保存に失敗する。CI の `swift-format` が、`Sources` と `Tests` を `--strict` で検査する。
+
 ## 配置
 
 target の分け方の正本は [Package.swift](Package.swift) の冒頭のコメント。`MyappCore` は AppKit を import せず、test は

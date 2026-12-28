@@ -60,7 +60,9 @@ jobs:
           git commit --quiet -m 'Initial commit'
           # Without the flag, a red run on main would also stop the pull request
           # that repairs it.
-          ./template/init.sh --ignore-template-status TrialApp 'Trial app that the template check makes'
+          # A description of 79 characters makes a line too long for swift-format,
+          # so the lint below is red unless init.sh formats the files.
+          ./template/init.sh --ignore-template-status TrialApp 'Trial app that the template check makes, with a description of the longest size'
           git commit --quiet -m ':tada:(app)= start trialapp from the template'
 
       - uses: akira-toriyama/glyph/.github/actions/install@v8.1.1
@@ -77,6 +79,9 @@ jobs:
           [ "$status" -eq 1 ]
 
       - uses: akira-toriyama/.github/actions/swift-build@v2
+
+      - name: Its Swift files are formatted
+        run: swift format lint --strict --recursive Sources Tests Package.swift
 
       - name: The build changes no committed file
         run: |

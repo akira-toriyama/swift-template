@@ -30,6 +30,7 @@ The app writes its log to `/tmp/myapp.log`.
 
 ```sh
 swift build && swift test
+swift format --in-place --recursive Sources Tests Package.swift
 CODESIGN_ID=- ./package.sh    # assemble Myapp.app, signed ad-hoc
 ./run.sh                      # the same, then start it with debug logging on
 ./stop.sh                     # stop every running instance
