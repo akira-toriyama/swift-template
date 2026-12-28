@@ -20,7 +20,7 @@ let package = Package(
     dependencies: [
         // The swift app family's shared library. For an edit that spans both
         // repositories, use `.package(path: "../sill")` and do not commit it.
-        .package(url: "https://github.com/akira-toriyama/sill", .upToNextMinor(from: "14.0.0"))
+        .package(url: "https://github.com/akira-toriyama/sill", .upToNextMinor(from: "14.1.0"))
     ],
     targets: [
         .target(
