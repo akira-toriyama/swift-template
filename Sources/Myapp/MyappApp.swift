@@ -35,3 +35,4 @@ final class MyappDelegate: NSObject, NSApplicationDelegate {
     }
 }
 // probe 1
+// probe 2
