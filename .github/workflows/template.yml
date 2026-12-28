@@ -44,6 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0  # glyph warns in a shallow clone
           persist-credentials: false
 
       # In the checkout itself, not in a copy elsewhere, so that the steps below
