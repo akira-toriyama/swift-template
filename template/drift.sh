@@ -31,7 +31,7 @@ fail() {
 }
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
-work="$(mktemp -d)"
+work="$(mktemp -d "${TMPDIR:-/tmp}/drift.XXXXXX")" || fail "cannot make a temporary folder"
 trap 'rm -rf "$work"' EXIT
 
 # Print the path under $1 of the file that this script calls $2, or nothing.
