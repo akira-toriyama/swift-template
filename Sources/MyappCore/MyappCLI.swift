@@ -13,7 +13,6 @@ public enum MyappCLI {
             tool: "myapp", version: version,
             summary: "Empty macOS app that does nothing yet",
             bare: "run the app",
-            // CLIKit refuses a grammar without a command (sill v14.0.0).
             domains: [
                 CLIKit.Domain(
                     "log", "the log file (never starts the app)",

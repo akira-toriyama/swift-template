@@ -63,8 +63,8 @@ formula take the name in lower case.
    projects epic provision -r akira-toriyama/foo
    ```
 
-6. Write the app. Replace the `foo log` command in `FooCLI.swift` with the app's
-   own commands. It is there because CLIKit refuses a command line without one.
+6. Write the app. The command `foo log --path` in `FooCLI.swift` is an example.
+   Keep it, or replace it with the app's own commands.
 
 7. Publish the first release as
    [Releasing a family app](https://github.com/akira-toriyama/.github/blob/main/docs/app-release.md)
