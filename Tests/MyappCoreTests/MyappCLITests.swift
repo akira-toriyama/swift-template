@@ -36,7 +36,9 @@ import Testing
         #expect(out.stdout == "/tmp/myapp.log\n")
     }
 
-    @Test(arguments: [["--debug"], ["start"], ["log"], ["log", "--path", "--json"], ["--version", "log"]])
+    @Test(arguments: [
+        ["--debug"], ["start"], ["log"], ["log", "--path", "--json"], ["--version", "log"]
+    ])
     func anyOtherArgumentExits2(_ argv: [String]) throws {
         let out = try #require(run(argv))
         #expect(out.exitCode == 2)

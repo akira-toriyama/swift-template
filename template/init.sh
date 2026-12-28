@@ -1,7 +1,8 @@
 #!/bin/bash
 # Turn a fresh copy of this template into a new app, in place: put the app's name
-# and description where the placeholders are, and delete what only the template
-# needs, this script included. The changes are left staged, not committed.
+# and description where the placeholders are, format the Swift files again, and
+# delete what only the template needs, this script included. The changes are left
+# staged, not committed.
 #
 #   ./template/init.sh [--ignore-template-status] <Name> "<description>"
 #
@@ -115,6 +116,14 @@ END
             xargs -0 perl -pi -e '
                 s/\Q$ENV{old}\E/$ENV{new}/g;
                 s/Myapp/$ENV{name}/g; s/myapp/$ENV{lower}/g; s/MYAPP/$ENV{upper}/g'
+    # A long name or description can make a line longer than swift-format allows.
+    # Not with --in-place, which cannot save a file in the sandbox of Claude Code.
+    local formatted
+    git ls-files '*.swift' | while IFS= read -r path; do
+        formatted="$(swift format "$path")" ||
+            fail "\"swift format\" failed on $path. \"git reset --hard\" undoes this run"
+        printf '%s\n' "$formatted" >"$path"
+    done
 
     # Added first: git grep does not see a renamed file that is not in the index.
     git add -A
