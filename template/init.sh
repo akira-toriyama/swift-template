@@ -44,8 +44,8 @@ template_status() {
         --status completed --limit 20 --json conclusion,createdAt,event,url --jq '
             map(select(.event != "pull_request"))[0] // empty
             | [.conclusion, ((now - (.createdAt | fromdate)) / 86400 | floor), .url]
-            | join(" ")' 2>&1)"; then
-        printf 'template check: cannot be read: %s\n' "$run"
+            | join(" ")')"; then
+        printf 'template check: cannot be read\n'
         return 1
     fi
     if [ -z "$run" ]; then
@@ -71,8 +71,11 @@ main() {
     local lower upper
     lower="$(printf %s "$name" | tr '[:upper:]' '[:lower:]')"
     upper="$(printf %s "$name" | tr '[:lower:]' '[:upper:]')"
+    # The check at the end would take these for the placeholder, or for the
+    # template's own name or folder.
     case "$lower" in
-        *myapp* | *swifttemplate*) fail "the name \"$name\" holds a placeholder of the template: choose another" 2 ;;
+        *myapp* | *swifttemplate* | *template)
+            fail "the name \"$name\" cannot be told from the template's own: choose another" 2 ;;
     esac
     # It is pasted into string literals of Swift and Ruby.
     case "$description" in
