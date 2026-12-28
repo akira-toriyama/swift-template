@@ -65,9 +65,9 @@ jobs:
           ./template/init.sh --ignore-template-status TrialApp 'Trial app that the template check makes, with a description of the longest size'
           git commit --quiet -m ':tada:(app)= start trialapp from the template'
 
-      - uses: akira-toriyama/glyph/.github/actions/install@v8.1.1
+      - uses: akira-toriyama/glyph/.github/actions/install@v8.1.2
         with:
-          version: v8.1.1
+          version: v8.1.2
           token: ${{ github.token }}
 
       - name: Read its commits with glyph
@@ -121,7 +121,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: read
-    uses: akira-toriyama/glyph/.github/workflows/release.yml@v8.1.1
+    uses: akira-toriyama/glyph/.github/workflows/release.yml@v8.1.2
     with:
       app: Myapp
       dry-run: true
