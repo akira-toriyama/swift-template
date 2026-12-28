@@ -15,31 +15,31 @@ let package = Package(
     platforms: [.macOS("26.0")],
     products: [
         .executable(name: "myapp", targets: ["Myapp"]),
-        .library(name: "MyappCore", targets: ["MyappCore"]),
+        .library(name: "MyappCore", targets: ["MyappCore"])
     ],
     dependencies: [
         // The swift app family's shared library. For an edit that spans both
         // repositories, use `.package(path: "../sill")` and do not commit it.
-        .package(url: "https://github.com/akira-toriyama/sill", .upToNextMinor(from: "14.0.0")),
+        .package(url: "https://github.com/akira-toriyama/sill", .upToNextMinor(from: "14.0.0"))
     ],
     targets: [
         .target(
             name: "MyappCore",
             dependencies: [
                 .product(name: "CLIKit", package: "sill"),
-                .product(name: "LogKit", package: "sill"),
+                .product(name: "LogKit", package: "sill")
             ]),
         .executableTarget(
             name: "Myapp",
             dependencies: [
                 "MyappCore",
-                .product(name: "CLIKit", package: "sill"),
+                .product(name: "CLIKit", package: "sill")
             ]),
         .testTarget(
             name: "MyappCoreTests",
             dependencies: [
                 "MyappCore",
-                .product(name: "CLIKit", package: "sill"),
-            ]),
+                .product(name: "CLIKit", package: "sill")
+            ])
     ]
 )

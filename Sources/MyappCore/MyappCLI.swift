@@ -15,17 +15,19 @@ public enum MyappCLI {
             bare: "run the app",
             // CLIKit refuses a grammar without a command (sill v14.0.0).
             domains: [
-                CLIKit.Domain("log", "the log file (never starts the app)", verbs: [
-                    CLIKit.Verb("--path", "print the path of the log file", run: logPath),
-                ]),
+                CLIKit.Domain(
+                    "log", "the log file (never starts the app)",
+                    verbs: [
+                        CLIKit.Verb("--path", "print the path of the log file", run: logPath)
+                    ])
             ],
             footer: """
-            ENVIRONMENT
-              MYAPP_DEBUG   when set, log debug lines too, and copy the log to stderr
+                ENVIRONMENT
+                  MYAPP_DEBUG   when set, log debug lines too, and copy the log to stderr
 
-            DOCS
-              https://github.com/akira-toriyama/myapp
-            """)
+                DOCS
+                  https://github.com/akira-toriyama/myapp
+                """)
     }
 
     @MainActor
