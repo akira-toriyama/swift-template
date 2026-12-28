@@ -72,8 +72,9 @@ formula take the name in lower case.
 8. Add the formula to the tap: copy `packaging/homebrew/foo.rb` to `Formula/foo.rb`
    in [homebrew-tap](https://github.com/akira-toriyama/homebrew-tap), fill in `url`
    and `sha256` for the released tag, and open a pull request there. After its
-   merge, move `packaging/homebrew/update-tap.yml` to `.github/workflows/`. From
-   the second release on, that workflow updates the tap.
+   merge, move `packaging/homebrew/update-tap.yml` to `.github/workflows/`, and
+   run the command of step 3 again, which brings the key for writing to the tap.
+   From the second release on, that workflow updates the tap.
 
 For a library, delete what only an app needs, between steps 2 and 3: `app.vars`,
 `Info.plist`, `AppIcon.icns`, `package.sh`, `stop.sh`, `setup-signing-cert.sh`,
