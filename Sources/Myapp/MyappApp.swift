@@ -2,8 +2,6 @@ import AppKit
 import CLIKit
 import MyappCore
 
-// `@main` on a named type, not a top-level `main.swift`, which would keep a
-// test target from importing this module with `@testable`.
 @main
 enum MyappApp {
     @MainActor
