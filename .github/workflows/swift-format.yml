@@ -12,6 +12,11 @@ on:
     paths: ['Sources/**/*.swift', 'Tests/**/*.swift']
   workflow_dispatch:
 
+concurrency:
+  # Only the latest commit of a pull request or branch matters for the check.
+  group: swift-format-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
