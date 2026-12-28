@@ -34,3 +34,4 @@ final class MyappDelegate: NSObject, NSApplicationDelegate {
         log.line("myapp up (verbose=\(log.debugEnabled))")
     }
 }
+// probe 1
