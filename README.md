@@ -78,8 +78,8 @@ formula take the name in lower case.
 
 For a library, delete what only an app needs, between steps 2 and 3: `app.vars`,
 `Info.plist`, `AppIcon.icns`, `package.sh`, `stop.sh`, `setup-signing-cert.sh`,
-`run.sh`, `packaging/`, and in `release.yml` the input `app` and the install
-notes.
+`run.sh`, `packaging/`, the step of `build.yml` that runs `package.sh`, and in
+`release.yml` the input `app` and the install notes.
 
 ## Development
 
