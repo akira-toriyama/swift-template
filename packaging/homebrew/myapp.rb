@@ -6,7 +6,7 @@
 # source. The workflow refuses to overwrite an edit made in the tap unless the
 # file at the release tag holds the same edit.
 class Myapp < Formula
-  desc "Empty macOS app"
+  desc "Empty macOS app that does nothing yet"
   homepage "https://github.com/akira-toriyama/myapp"
   url "https://github.com/akira-toriyama/myapp/archive/refs/tags/v0.0.0.tar.gz"
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"

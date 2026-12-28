@@ -11,7 +11,7 @@ public enum MyappCLI {
     public static func grammar(version: String) -> CLIKit.Grammar {
         CLIKit.Grammar(
             tool: "myapp", version: version,
-            summary: "an empty macOS app",
+            summary: "Empty macOS app that does nothing yet",
             bare: "run the app",
             // CLIKit refuses a grammar without a command (sill v14.0.0).
             domains: [

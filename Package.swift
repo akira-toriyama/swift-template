@@ -1,8 +1,10 @@
 // swift-tools-version:6.0
 //
-//   MyappCore  everything that needs no AppKit: the command line and the
-//              process `log`. The tests cover it.
-//   Myapp      the executable: @main and the AppKit lifecycle.
+// Empty macOS app that does nothing yet
+//
+// MyappCore holds everything that needs no AppKit: the command line and the
+// process `log`. The tests cover it. Myapp is the executable: @main and the AppKit
+// lifecycle.
 
 import PackageDescription
 
