@@ -57,20 +57,14 @@ formula take the name in lower case.
    gh repo edit akira-toriyama/foo --enable-merge-commit=false --enable-rebase-merge=false
    ```
 
-5. Create the repository's reserved epics on the task board:
-
-   ```sh
-   projects epic provision -r akira-toriyama/foo
-   ```
-
-6. Write the app. The command `foo log --path` in `FooCLI.swift` is an example.
+5. Write the app. The command `foo log --path` in `FooCLI.swift` is an example.
    Keep it, or replace it with the app's own commands.
 
-7. Publish the first release as
+6. Publish the first release as
    [Releasing a family app](https://github.com/akira-toriyama/.github/blob/main/docs/app-release.md)
    says. The tap does not know the app yet, so skip that page's checks of the tap.
 
-8. Add the formula to the tap: copy `packaging/homebrew/foo.rb` to `Formula/foo.rb`
+7. Add the formula to the tap: copy `packaging/homebrew/foo.rb` to `Formula/foo.rb`
    in [homebrew-tap](https://github.com/akira-toriyama/homebrew-tap), fill in `url`
    and `sha256` for the released tag, and open a pull request there. After its
    merge, move `packaging/homebrew/update-tap.yml` to `.github/workflows/`, and
