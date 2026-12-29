@@ -38,12 +38,17 @@ says how to choose a name from what the command prints.
 
 3. Add the repository to
    [`repos.toml`](https://github.com/akira-toriyama/.github/blob/main/repos.toml)
-   with a pull request to `.github`. The merge starts the run that sets the
-   repository's basic settings. Then start the run that brings the standard files
-   and the secrets:
+   with a pull request to `.github`. Do not put this off: until the merge, every
+   run of `fleet-sync`, `glyph-pin-rewrite` and `repo-settings-sync` there ends
+   red, and each of them runs daily. The merge starts the run of
+   `repo-settings-sync` that sets the repository's basic settings. That run ends
+   red with `mismatched`, and so does each daily one until step 4 makes CodeQL
+   analyze Ruby, the language of the formula. Then start the run that brings the
+   standard files and the secrets:
 
    ```toml
    [repos.foo]
+   codeql = ["ruby"]
    immutable-releases = true
    ```
 
@@ -57,7 +62,8 @@ says how to choose a name from what the command prints.
    says what each flag sets.
 
    ```sh
-   ONLY=foo APPLY=1 WITH_PROTECTION=1 WITH_TOKEN_FLIP=1 WITH_IMMUTABLE=1 ./scripts/apply-repo-settings.sh
+   ONLY=foo APPLY=1 WITH_PROTECTION=1 WITH_TOKEN_FLIP=1 WITH_IMMUTABLE=1 WITH_CODEQL=1 \
+     ./scripts/apply-repo-settings.sh
    gh repo edit akira-toriyama/foo --enable-merge-commit=false --enable-rebase-merge=false
    ```
 
@@ -78,7 +84,8 @@ says how to choose a name from what the command prints.
 For a library, delete what only an app needs, between steps 2 and 3: `app.vars`,
 `Info.plist`, `AppIcon.icns`, `package.sh`, `stop.sh`, `setup-signing-cert.sh`,
 `run.sh`, `packaging/`, the step of `build.yml` that runs `package.sh`, and in
-`release.yml` the input `app` and the install notes.
+`release.yml` the input `app` and the install notes. Leave `codeql` out of the
+table of step 3 too, because the formula is the only Ruby.
 
 ## Development
 
