@@ -10,7 +10,11 @@ it is. This repository releases nothing: its `release.yml` skips the job here.
 ## Make a new app
 
 The steps are for an app called Foo. The repository, the executable and the
-formula take the name in lower case.
+formula take the app's name in lower case.
+
+Before step 1, check with `repo-name-check` that the name is not in use. The
+[`github-practices` skill](https://github.com/akira-toriyama/dotfiles/blob/main/chezmoi/private_dot_claude/skills/github-practices/SKILL.md)
+says how to choose a name from what the command prints.
 
 1. Create the repository. Its first CI runs pass, and they draft no release.
 
